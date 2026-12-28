@@ -376,6 +376,16 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdTurnOffUsbLegacySupport|TRUE
   gEfiMdeModulePkgTokenSpaceGuid.PcdPciDegradeResourceForOptionRom|FALSE
 
+[PcdsPatchableInModule.common]
+  #
+  # Do not reserve address space for SR-IOV VFs. PciBusDxe treats that space
+  # as mandatory (InitialVFs x VF BAR size per PF), and a card such as an
+  # MLU370 needs more than the 8 GiB 64-bit window of a root complex, which
+  # fails the whole root complex and every device behind it. The OS sizes
+  # and assigns the VF BARs itself.
+  #
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSrIovSupport|FALSE
+
 [PcdsFixedAtBuild]
   gEfiMdeModulePkgTokenSpaceGuid.PcdStatusCodeUseMemory|FALSE
   gEfiMdeModulePkgTokenSpaceGuid.PcdStatusCodeUseSerial|TRUE
